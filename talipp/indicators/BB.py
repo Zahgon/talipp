@@ -62,11 +62,4 @@ class BB(Indicator):
         self.initialize(input_values, input_indicator)
 
     def _calculate_new_value(self) -> Any:
-        if not has_valid_values(self.input_values, self.period):
-            return None
-
-        return BBVal(
-            self.central_band[-1] - self.std_dev_mult * self.std_dev[-1],
-            self.central_band[-1],
-            self.central_band[-1] + self.std_dev_mult * self.std_dev[-1]
-        )
+        pass

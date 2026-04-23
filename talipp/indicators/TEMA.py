@@ -40,7 +40,4 @@ class TEMA(Indicator):
         self.initialize(input_values, input_indicator)
 
     def _calculate_new_value(self) -> Any:
-        if not has_valid_values(self.ema_ema_ema, 1):
-            return None
-
-        return 3.0 * self.ema[-1] - 3.0 * self.ema_ema[-1] + self.ema_ema_ema[-1]
+        pass

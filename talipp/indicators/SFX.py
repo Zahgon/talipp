@@ -65,19 +65,4 @@ class SFX(Indicator):
         self.initialize(input_values, input_indicator)
 
     def _calculate_new_value(self) -> Any:
-        if has_valid_values(self.atr, 1):
-            atr = self.atr[-1]
-        else:
-            atr = None
-
-        if has_valid_values(self.std_dev, 1):
-            std_dev = self.std_dev[-1]
-        else:
-            std_dev = None
-
-        if has_valid_values(self.ma_std_dev, 1):
-            ma_std_dev = self.ma_std_dev[-1]
-        else:
-            ma_std_dev = None
-
-        return SFXVal(atr, std_dev, ma_std_dev)
+        pass

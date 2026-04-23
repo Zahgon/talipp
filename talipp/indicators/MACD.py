@@ -63,19 +63,4 @@ class MACD(Indicator):
         self.initialize(input_values, input_indicator)
 
     def _calculate_new_value(self) -> Any:
-        if not has_valid_values(self.ma_fast, 1) or not has_valid_values(self.ma_slow, 1):
-            return None
-
-        macd = self.ma_fast[-1] - self.ma_slow[-1]
-        self.signal_line.add(macd)
-
-        if has_valid_values(self.signal_line, 1):
-            signal = self.signal_line[-1]
-        else:
-            signal = None
-
-        histogram = None
-        if macd is not None and signal is not None:
-            histogram = macd - signal
-
-        return MACDVal(macd, signal, histogram)
+        pass

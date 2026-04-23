@@ -87,27 +87,4 @@ class MAFactory:
             Raises:
                 TalippException: Unsupported moving average type passed in.
             """
-        if ma_type == MAType.SMA:
-            return SMA(period=period, input_values=input_values, input_indicator=input_indicator, input_modifier=input_modifier)
-        elif ma_type == MAType.SMMA:
-            return SMMA(period=period, input_values=input_values, input_indicator=input_indicator, input_modifier=input_modifier)
-        elif ma_type == MAType.DEMA:
-            return DEMA(period=period, input_values=input_values, input_indicator=input_indicator, input_modifier=input_modifier)
-        elif ma_type == MAType.EMA:
-            return EMA(period=period, input_values=input_values, input_indicator=input_indicator, input_modifier=input_modifier)
-        elif ma_type == MAType.TEMA:
-            return TEMA(period=period, input_values=input_values, input_indicator=input_indicator, input_modifier=input_modifier)
-        elif ma_type == MAType.HMA:
-            return HMA(period=period, input_values=input_values, input_indicator=input_indicator, input_modifier=input_modifier)
-        elif ma_type == MAType.VWMA:
-            return VWMA(period=period, input_values=input_values, input_indicator=input_indicator, input_modifier=input_modifier)
-        elif ma_type == MAType.WMA:
-            return WMA(period=period, input_values=input_values, input_indicator=input_indicator, input_modifier=input_modifier)
-        elif ma_type == MAType.T3:
-            return T3(period=period, input_values=input_values, input_indicator=input_indicator, input_modifier=input_modifier)
-        elif ma_type == MAType.TRIX:
-            return TRIX(period=period, input_values=input_values, input_indicator=input_indicator, input_modifier=input_modifier)
-        elif ma_type == MAType.ZLEMA:
-            return ZLEMA(period=period, input_values=input_values, input_indicator=input_indicator, input_modifier=input_modifier)
-        else:
-            raise TalippException(f"Unsupported moving average type {ma_type.name}.")
+        pass

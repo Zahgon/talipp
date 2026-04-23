@@ -38,12 +38,4 @@ class ForceIndex(Indicator):
         self.initialize(input_values, input_indicator)
 
     def _calculate_new_value(self) -> Any:
-        if not has_valid_values(self.input_values, 2):
-            return None
-
-        self.ma.add((self.input_values[-1].close - self.input_values[-2].close) * self.input_values[-1].volume)
-
-        if not has_valid_values(self.ma, 1):
-            return None
-
-        return self.ma[-1]
+        pass

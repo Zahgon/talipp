@@ -46,12 +46,4 @@ class CoppockCurve(Indicator):
         self.initialize(input_values, input_indicator)
 
     def _calculate_new_value(self) -> Any:
-        if not has_valid_values(self.fast_roc, 1) or not has_valid_values(self.slow_roc, 1):
-            return None
-
-        self.wma.add(self.slow_roc[-1] + self.fast_roc[-1])
-
-        if not has_valid_values(self.wma, 1):
-            return None
-
-        return self.wma[-1]
+        pass

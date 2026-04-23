@@ -83,16 +83,4 @@ class KST(Indicator):
         self.initialize(input_values, input_indicator)
 
     def _calculate_new_value(self) -> Any:
-        if (not has_valid_values(self.roc1_ma, 1) or not has_valid_values(self.roc2_ma, 1) or
-                not has_valid_values(self.roc3_ma, 1) or not has_valid_values(self.roc4_ma, 1)):
-            return None
-
-        kst = 1.0 * self.roc1_ma[-1] + 2.0 * self.roc2_ma[-1] + 3.0 * self.roc3_ma[-1] + 4.0 * self.roc4_ma[-1]
-        self.signal_line.add(kst)
-
-        if has_valid_values(self.signal_line):
-            signal_value = self.signal_line[-1]
-        else:
-            signal_value = None
-
-        return KSTVal(kst, signal_value)
+        pass

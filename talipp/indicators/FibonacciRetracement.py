@@ -31,4 +31,4 @@ class FibonacciRetracement:
         Returns:
             Value for given Fibonacci coefficient
         """
-        return value + value * fibonacci_coefficient
+        pass

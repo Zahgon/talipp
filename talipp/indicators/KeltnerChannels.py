@@ -68,9 +68,4 @@ class KeltnerChannels(Indicator):
         self.initialize(input_values, input_indicator)
 
     def _calculate_new_value(self) -> Any:
-        if not has_valid_values(self.cb, 1) or not has_valid_values(self.atr, 1):
-            return None
-
-        return KeltnerChannelsVal(self.cb[-1] - self.atr_mult_down * self.atr[-1],
-                                  self.cb[-1],
-                                  self.cb[-1] + self.atr_mult_up * self.atr[-1])
+        pass

@@ -138,8 +138,7 @@ class ValueExtractor:
         Returns:
             Open price.
         """
-
-        return value.open
+        pass
 
     @staticmethod
     def extract_high(value: OHLCV) -> float:
@@ -151,8 +150,7 @@ class ValueExtractor:
         Returns:
             High price.
         """
-
-        return value.high
+        pass
 
     @staticmethod
     def extract_low(value: OHLCV) -> float:
@@ -164,8 +162,7 @@ class ValueExtractor:
         Returns:
             Low price.
         """
-
-        return value.low
+        pass
 
     @staticmethod
     def extract_close(value: OHLCV) -> float:
@@ -177,8 +174,7 @@ class ValueExtractor:
         Returns:
             Close price.
         """
-
-        return value.close
+        pass
 
     @staticmethod
     def extract_volume(value: OHLCV) -> float:
@@ -190,5 +186,4 @@ class ValueExtractor:
         Returns:
             Volume.
         """
-
-        return value.volume
+        pass

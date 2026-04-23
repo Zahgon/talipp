@@ -48,11 +48,4 @@ class ALMA(Indicator):
         self.initialize(input_values, input_indicator)
 
     def _calculate_new_value(self) -> Any:
-        if len(self.input_values) < self.period:
-            return None
-        else:
-            alma = 0.0
-            for i in range(0, self.period):
-                alma += self.input_values[-(self.period - i)] * self.w[i]
-
-            return alma / self.w_sum
+        pass

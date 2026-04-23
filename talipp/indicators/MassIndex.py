@@ -49,20 +49,4 @@ class MassIndex(Indicator):
         self.initialize(input_values, input_indicator)
 
     def _calculate_new_value(self) -> Any:
-        value = self.input_values[-1]
-        self.ma.add(value.high - value.low)
-
-        if not has_valid_values(self.ma, 1):
-            return None
-
-        self.ma_ma.add(self.ma[-1])
-
-        if not has_valid_values(self.ma_ma, 1):
-            return None
-
-        self.ma_ratio.append(self.ma[-1] / float(self.ma_ma[-1]))
-
-        if not has_valid_values(self.ma_ratio, self.ma_ratio_period):
-            return None
-
-        return sum(self.ma_ratio[-self.ma_ratio_period:])
+        pass

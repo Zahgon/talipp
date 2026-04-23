@@ -50,12 +50,4 @@ class DonchianChannels(Indicator):
         self.initialize(input_values, input_indicator)
 
     def _calculate_new_value(self) -> Any:
-        if not has_valid_values(self.input_values, self.period):
-            return None
-
-        max_high = max(self.input_values[-self.period:], key = lambda x: x.high).high
-        min_low = min(self.input_values[-self.period:], key = lambda x: x.low).low
-
-        return DonchianChannelsVal(min_low,
-                                   (max_high + min_low) / 2.0,
-                                   max_high)
+        pass

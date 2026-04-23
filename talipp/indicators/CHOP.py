@@ -39,13 +39,4 @@ class CHOP(Indicator):
         self.initialize(input_values, input_indicator)
 
     def _calculate_new_value(self) -> Any:
-        if not has_valid_values(self.atr, self.period) or not has_valid_values(self.input_values, self.period):
-            return None
-
-        max_high = max(self.input_values[-self.period:], key = lambda x: x.high).high
-        min_low = min(self.input_values[-self.period:], key = lambda x: x.low).low
-
-        if max_high != min_low:
-            return 100.0 * log10(sum(self.atr[-self.period:]) / (max_high - min_low) ) / log10(self.period)
-        else:
-            return None
+        pass

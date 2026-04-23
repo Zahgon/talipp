@@ -67,20 +67,4 @@ class StochRSI(Indicator):
         self.initialize(input_values, input_indicator)
 
     def _calculate_new_value(self) -> Any:
-        if not has_valid_values(self.rsi, self.stoch_period):
-            return None
-
-        recent_rsi = self.rsi[-self.stoch_period:]
-
-        max_high = max(recent_rsi)
-        min_low = min(recent_rsi)
-
-        if max_high == min_low:
-            k = 100.0
-        else:
-            k = 100.0 * (self.rsi[-1] - min_low) / (max_high - min_low)
-
-        self.smoothed_k.add(k)
-        self.values_d.add(self.smoothed_k[-1])
-
-        return StochRSIVal(self.smoothed_k[-1], self.values_d[-1])
+        pass

@@ -49,13 +49,4 @@ class ChaikinOsc(Indicator):
         self.initialize(input_values, input_indicator)
 
     def _calculate_new_value(self) -> Any:
-        if not has_valid_values(self.accu_dist):
-            return None
-
-        self.ma_fast.add(self.accu_dist[-1])
-        self.ma_slow.add(self.accu_dist[-1])
-
-        if not has_valid_values(self.ma_fast) or not has_valid_values(self.ma_slow):
-            return None
-
-        return self.ma_fast[-1] - self.ma_slow[-1]
+        pass

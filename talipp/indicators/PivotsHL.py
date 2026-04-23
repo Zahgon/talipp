@@ -78,30 +78,7 @@ class PivotsHL(Indicator):
 
     def _calculate_new_value(self) -> Any:
         # initialize the first pivot
-        if has_valid_values(self.input_values, 1, exact=True):
-            self.output_values.append(PivotsHLVal(self.input_values[-1], PivotType.LOW))
-            return None
-
-        ohlcv = self.input_values[-1]
-        high = ohlcv.high
-        low = ohlcv.low
-        max_high = max(self.input_values[-self.high_period:], key=lambda x: x.high).high
-        min_low = min(self.input_values[-self.low_period:], key=lambda x: x.low).low
-
-        last_pivot: PivotsHLVal = self.output_values[-1]
-
-        if high >= max_high:
-            if last_pivot.type == PivotType.LOW:
-                self.output_values.append(PivotsHLVal(self.input_values[-1], PivotType.HIGH))
-            elif high >= last_pivot.ohlcv.high:
-                self.output_values[-1] = PivotsHLVal(self.input_values[-1], PivotType.HIGH)
-        elif low <= min_low:
-            if last_pivot.type == PivotType.HIGH:
-                self.output_values.append(PivotsHLVal(self.input_values[-1], PivotType.LOW))
-            elif low <= last_pivot.ohlcv.low:
-                self.output_values[-1] = PivotsHLVal(self.input_values[-1], PivotType.LOW)
-
-        return None
+        pass
 
     def update(self, value: Any) -> None:
         raise TalippException("Operation not supported.")

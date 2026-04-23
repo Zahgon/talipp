@@ -46,12 +46,4 @@ class AO(Indicator):
         self.initialize(input_values, input_indicator)
 
     def _calculate_new_value(self) -> Any:
-        median = (self.input_values[-1].high + self.input_values[-1].low) / 2.0
-
-        self.ma_fast.add(median)
-        self.ma_slow.add(median)
-
-        if not has_valid_values(self.ma_fast) or not has_valid_values(self.ma_slow):
-            return None
-        else:
-            return self.ma_fast[-1] - self.ma_slow[-1]
+        pass

@@ -78,34 +78,4 @@ class Ichimoku(Indicator):
         self.initialize(input_values, input_indicator)
 
     def _calculate_new_value(self) -> Any:
-        if len(self.input_values) >= self.kijun_period:
-            max_high = max(self.input_values[-self.kijun_period:], key = lambda x: x.high).high
-            min_low = min(self.input_values[-self.kijun_period:], key = lambda x: x.low).low
-
-            self.base_line.append((max_high + min_low) / 2.0)
-
-        if len(self.input_values) >= self.tenkan_period:
-            max_high = max(self.input_values[-self.tenkan_period:], key = lambda x: x.high).high
-            min_low = min(self.input_values[-self.tenkan_period:], key = lambda x: x.low).low
-
-            self.conversion_line.append((max_high + min_low) / 2.0)
-
-        if len(self.input_values) >= self.chikou_lag_period:
-            self.lagging_line.append(self.input_values[-1].close)
-
-        if len(self.base_line) >= self.senkou_lookup_period + 1 and len(self.conversion_line) >= self.senkou_lookup_period + 1:
-            self.cloud_leading_fast_line.append((self.base_line[-self.senkou_lookup_period - 1] + self.conversion_line[-self.senkou_lookup_period - 1]) / 2.0)
-
-        if len(self.input_values) >= self.senkou_slow_period + self.senkou_lookup_period + 1:
-            max_high = max(self.input_values[-self.senkou_slow_period - self.senkou_lookup_period - 1:-self.senkou_lookup_period - 1], key = lambda x: x.high).high
-            min_low = min(self.input_values[-self.senkou_slow_period - self.senkou_lookup_period - 1:-self.senkou_lookup_period - 1], key = lambda x: x.low).low
-
-            self.cloud_leading_slow_line.append((max_high + min_low) / 2.0)
-
-        return IchimokuVal(
-            self.base_line[-1] if len(self.base_line) > 0 else None,
-            self.conversion_line[-1] if len(self.conversion_line) > 0 else None,
-            self.lagging_line[-1] if len(self.lagging_line) > 0 else None,
-            self.cloud_leading_fast_line[-1] if len(self.cloud_leading_fast_line) > 0 else None,
-            self.cloud_leading_slow_line[-1] if len(self.cloud_leading_slow_line) > 0 else None
-        )
+        pass

@@ -29,8 +29,4 @@ class BOP(Indicator):
         self.initialize(input_values, input_indicator)
 
     def _calculate_new_value(self) -> Any:
-        value = self.input_values[-1]
-        if value.high != value.low:
-            return (value.close - value.open) / float(value.high - value.low)
-        else:
-            return None
+        pass

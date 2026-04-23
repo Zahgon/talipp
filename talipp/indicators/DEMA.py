@@ -40,12 +40,4 @@ class DEMA(Indicator):
         self.initialize(input_values, input_indicator)
 
     def _calculate_new_value(self) -> Any:
-        if not has_valid_values(self.ema, 1):
-            return None
-
-        self.ema_ema.add(self.ema[-1])
-
-        if not has_valid_values(self.ema_ema, 1):
-            return None
-
-        return 2.0 * self.ema[-1] - self.ema_ema[-1]
+        pass

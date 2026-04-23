@@ -76,26 +76,4 @@ class TTM(Indicator):
         self.initialize(input_values, input_indicator)
 
     def _calculate_new_value(self) -> Any:
-        if not has_valid_values(self.bb, 1) or not has_valid_values(self.kc, 1):
-            return None
-
-        # squeeze is on if BB is entirely encompassed in KC
-        squeeze = self.bb[-1].ub < self.kc[-1].ub and self.bb[-1].lb > self.kc[-1].lb
-
-        if has_valid_values(self.ma, 1) and has_valid_values(self.dc, 1):
-            self.deltas.append(self.input_values[-1].close - (self.dc[-1].cb + self.ma[-1]) / 2.0)
-
-        hist = None
-        if has_valid_values(self.deltas, self.period):
-            # calculate linear regression y = ax + b
-            mean_y = sum(self.deltas[-self.period:]) / float(self.period)
-
-            numer = 0
-            for x, y in zip(range(self.period), self.deltas[-self.period:]):
-                numer += (x - self.mean_x) * (y - mean_y)
-            a = numer / self.denom
-            b = mean_y - (a * self.mean_x)
-
-            hist = a * (self.period - 1) + b
-
-        return TTMVal(squeeze, hist)
+        pass

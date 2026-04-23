@@ -36,13 +36,4 @@ class CCI(Indicator):
         self.initialize(input_values, input_indicator)
 
     def _calculate_new_value(self) -> Any:
-        value = self.input_values[-1]
-        typical_price = (value.high + value.low + value.close) / 3.0
-
-        self.mean_dev.add(typical_price)
-
-        if not has_valid_values(self.mean_dev, 1):
-            return None
-
-        # take SMA(typical_price) directly from MeanDev since it is already calculating it in the background
-        return (typical_price - self.mean_dev.ma[-1]) / (0.015 * self.mean_dev[-1])
+        pass

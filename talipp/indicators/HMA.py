@@ -43,12 +43,4 @@ class HMA(Indicator):
         self.initialize(input_values, input_indicator)
 
     def _calculate_new_value(self) -> Any:
-        if not has_valid_values(self.wma, int(sqrt(self.period))):
-            return None
-
-        self.hma.add(2.0 * self.wma2[-1] - self.wma[-1])
-
-        if not has_valid_values(self.hma, 1):
-            return None
-
-        return self.hma[-1]
+        pass

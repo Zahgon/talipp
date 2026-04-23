@@ -42,21 +42,4 @@ class EMV(Indicator):
         self.initialize(input_values, input_indicator)
 
     def _calculate_new_value(self) -> Any:
-        if not has_valid_values(self.input_values, 2):
-            return None
-
-        value = self.input_values[-1]
-        value2 = self.input_values[-2]
-        if value.high != value.low:
-            distance = (value.high + value.low) / 2.0 - (value2.high + value2.low) / 2.0
-            box_ratio = (value.volume / float(self.volume_div)) / (value.high - value.low)
-            emv = distance / box_ratio
-        else:
-            emv = 0.0
-
-        self.emv_sma.add(emv)
-
-        if not has_valid_values(self.emv_sma, 1):
-            return None
-        else:
-            return self.emv_sma[-1]
+        pass

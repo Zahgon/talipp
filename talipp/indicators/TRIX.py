@@ -40,7 +40,4 @@ class TRIX(Indicator):
         self.initialize(input_values, input_indicator)
 
     def _calculate_new_value(self) -> Any:
-        if not has_valid_values(self.ema3, 2):
-            return None
-
-        return 10000.0 * (self.ema3[-1] - self.ema3[-2]) / self.ema3[-2]
+        pass

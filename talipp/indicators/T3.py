@@ -50,10 +50,4 @@ class T3(Indicator):
         self.initialize(input_values, input_indicator)
 
     def _calculate_new_value(self) -> Any:
-        if not has_valid_values(self.ema6, 1):
-            return None
-
-        return (self.c1 * self.ema6[-1] +
-                self.c2 * self.ema5[-1] +
-                self.c3 * self.ema4[-1] +
-                self.c4 * self.ema3[-1])
+        pass

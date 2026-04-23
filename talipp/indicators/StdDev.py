@@ -34,8 +34,4 @@ class StdDev(Indicator):
         self.initialize(input_values, input_indicator)
 
     def _calculate_new_value(self) -> Any:
-        if not has_valid_values(self.input_values, self.period):
-            return None
-
-        mean = sum(self.input_values[-self.period:]) / self.period
-        return sqrt(sum([(item - mean)**2 for item in self.input_values[-self.period:]]) / self.period)
+        pass

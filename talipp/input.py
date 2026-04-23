@@ -135,29 +135,7 @@ class Sampler:
         Returns:
             `True` if two objects belong to the same period, otherwise `False`.
         """
-
-        first_normalized = self._normalize(first.time)
-        second_normalized = self._normalize(second.time)
-
-        return first_normalized == second_normalized
+        pass
 
     def _normalize(self, dt: datetime):
-        period_type = self._period_type.value[0]
-        period_length = self._period_type.value[1]
-
-        if period_type == TimeUnitType.SEC:
-            period_start = datetime(dt.year, dt.month, dt.day, dt.hour, dt.minute)
-        elif period_type == TimeUnitType.MIN:
-            period_start = datetime(dt.year, dt.month, dt.day, dt.hour)
-        elif period_type == TimeUnitType.HOUR:
-            period_start = datetime(dt.year, dt.month, dt.day)
-        elif period_type == TimeUnitType.DAY:
-            period_start = datetime(dt.year, dt.month, 1)
-        period_start = period_start.replace(tzinfo=dt.tzinfo)
-
-        delta = dt - period_start
-        num_periods = delta.total_seconds() // (period_length * Sampler.CONVERSION_TO_SEC[period_type])
-
-        normalized_dt = period_start + timedelta(seconds=num_periods * period_length * Sampler.CONVERSION_TO_SEC[period_type])
-
-        return normalized_dt
+        pass

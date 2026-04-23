@@ -31,8 +31,4 @@ class IBS(Indicator):
         self.initialize(input_values, input_indicator)
 
     def _calculate_new_value(self) -> Any:
-        if not has_valid_values(self.input_values):
-            return None
-
-        candle: OHLCV = self.input_values[-1]
-        return None if candle.high == candle.low else (candle.close - candle.low) / (candle.high - candle.low)
+        pass

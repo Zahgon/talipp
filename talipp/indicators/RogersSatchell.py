@@ -35,11 +35,4 @@ class RogersSatchell(Indicator):
         self.initialize(input_values, input_indicator)
 
     def _calculate_new_value(self) -> Any:
-        if not has_valid_values(self.input_values, self.period):
-            return None
-
-        s = 0.0
-        for ohlcv in self.input_values[-self.period:]:
-            s += log(float(ohlcv.high) / ohlcv.close) * log(float(ohlcv.high) / ohlcv.open) + log(float(ohlcv.low) / ohlcv.close) * log(float(ohlcv.low) / ohlcv.open)
-
-        return sqrt(s / self.period) if s > 0 else None
+        pass

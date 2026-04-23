@@ -80,31 +80,7 @@ class ZigZag(Indicator):
 
     def _calculate_new_value(self) -> Any:
         # initialize the first pivot
-        if has_valid_values(self.input_values, 1, exact=True):
-            self.output_values.append(ZigZagVal(self.input_values[-1], PivotType.LOW))
-            self.last_pivot = ZigZag.ZigZagValWrapper(self.output_values[-1], len(self.input_values))
-            return None
-
-        ohlcv = self.input_values[-1]
-
-        if self.last_pivot.zig_zag_val.type == PivotType.LOW:
-            if ohlcv.high >= self.last_pivot.zig_zag_val.ohlcv.low * (1.0 + self.sensitivity) and self.trend_length_met():
-                self.output_values.append(ZigZagVal(ohlcv, PivotType.HIGH))
-                self.last_pivot = ZigZag.ZigZagValWrapper(self.output_values[-1], len(self.input_values))
-            else:
-                if ohlcv.low <= self.last_pivot.zig_zag_val.ohlcv.low:
-                    self.output_values[-1] = ZigZagVal(ohlcv, PivotType.LOW)
-                    self.last_pivot = ZigZag.ZigZagValWrapper(self.output_values[-1], len(self.input_values))
-        else:
-            if ohlcv.low <= self.last_pivot.zig_zag_val.ohlcv.high * (1.0 - self.sensitivity) and self.trend_length_met():
-                self.output_values.append(ZigZagVal(ohlcv, PivotType.LOW))
-                self.last_pivot = ZigZag.ZigZagValWrapper(self.output_values[-1], len(self.input_values))
-            else:
-                if ohlcv.high >= self.last_pivot.zig_zag_val.ohlcv.high:
-                    self.output_values[-1] = ZigZagVal(ohlcv, PivotType.HIGH)
-                    self.last_pivot = ZigZag.ZigZagValWrapper(self.output_values[-1], len(self.input_values))
-
-        return None
+        pass
 
     def update(self, value: Any) -> None:
         raise TalippException("Operation not supported.")
@@ -120,4 +96,4 @@ class ZigZag(Indicator):
         pass
 
     def trend_length_met(self):
-        return len(self.input_values) - self.last_pivot.position >= self.min_trend_length
+        pass

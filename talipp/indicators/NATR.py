@@ -38,10 +38,4 @@ class NATR(Indicator):
         self.initialize(input_values, input_indicator)
 
     def _calculate_new_value(self) -> Any:
-        if not has_valid_values(self.atr, 1):
-            return None
-
-        if self.input_values[-1].close == 0:
-            return None
-
-        return 100.0 * self.atr[-1] / self.input_values[-1].close
+        pass

@@ -38,7 +38,4 @@ class SOBV(Indicator):
         self.initialize(input_values, input_indicator)
 
     def _calculate_new_value(self) -> Any:
-        if not has_valid_values(self.obv, self.period):
-            return None
-
-        return sum(self.obv[-self.period:]) / float(self.period)
+        pass

@@ -50,15 +50,12 @@ class STC(Indicator):
         self.initialize(input_values, input_indicator)
 
     def _calculate_new_value(self) -> Any:
-        if has_valid_values(self.stoch_d, 1) and self.stoch_d[-1].d is not None:
-            return max(min(self.stoch_d[-1].d, 100), 0)
-        else:
-            return None
+        pass
 
     @staticmethod
     def macd_to_ohlcv(macd_val: MACDVal) -> OHLCV:
-        return OHLCV(macd_val.macd, macd_val.macd, macd_val.macd, macd_val.macd)
+        pass
 
     @staticmethod
     def stoch_d_to_ohlcv(stoch_val: StochVal) -> OHLCV:
-        return OHLCV(stoch_val.d, stoch_val.d, stoch_val.d, stoch_val.d)
+        pass

@@ -31,16 +31,4 @@ class AccuDist(Indicator):
         self.initialize(input_values, input_indicator)
 
     def _calculate_new_value(self) -> Any:
-        value = self.input_values[-1]
-
-        if value.high != value.low:
-            mfm = ((value.close - value.low) - (value.high - value.close)) / float(value.high - value.low)
-            mfv = mfm * value.volume
-        else:
-            # in case high and low are equal (and hence division by zero above), return None
-            return None
-
-        if not has_valid_values(self.output_values):
-            return mfv
-        else:
-            return self.output_values[-1] + mfv
+        pass

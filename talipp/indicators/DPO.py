@@ -39,7 +39,4 @@ class DPO(Indicator):
         self.initialize(input_values, input_indicator)
 
     def _calculate_new_value(self) -> Any:
-        if not has_valid_values(self.input_values, int(self.period / 2) + 2) or not has_valid_values(self.ma, 1):
-            return None
-
-        return self.input_values[-(int(self.period / 2) + 1) - 1] - float(self.ma[-1])
+        pass

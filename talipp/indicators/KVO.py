@@ -49,45 +49,4 @@ class KVO(Indicator):
         self.initialize(input_values, input_indicator)
 
     def _calculate_new_value(self) -> Any:
-        if not has_valid_values(self.input_values, 2):
-            return None
-
-        value = self.input_values[-1]
-        value2 = self.input_values[-2]
-
-        if not has_valid_values(self.trend, 1):
-            self.trend.append(0.0)
-        else:
-            if (value.high + value.low + value.close) > (value2.high + value2.low + value2.close):
-                self.trend.append(1.0)
-            else:
-                self.trend.append(-1.0)
-
-        if not has_valid_values(self.trend, 2):
-            return None
-
-        dm = value.high - value.low
-        dm2 = value2.high - value2.low
-
-        if not has_valid_values(self.cumulative_measurement, 1):
-            prev_cm = dm
-        else:
-            prev_cm = self.cumulative_measurement[-1]
-
-        if self.trend[-1] == self.trend[-2]:
-            self.cumulative_measurement.append(prev_cm + dm)
-        else:
-            self.cumulative_measurement.append(dm2 + dm)
-
-        if self.cumulative_measurement[-1] == 0:
-            volume_force = 0.0
-        else:
-            volume_force = value.volume * abs(2 * (dm / self.cumulative_measurement[-1] - 1)) * self.trend[-1] * 100
-
-        self.fast_ma.add(volume_force)
-        self.slow_ma.add(volume_force)
-
-        if not has_valid_values(self.fast_ma, 1) or not has_valid_values(self.slow_ma, 1):
-            return None
-
-        return self.fast_ma[-1] - self.slow_ma[-1]
+        pass

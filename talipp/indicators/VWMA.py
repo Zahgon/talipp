@@ -34,13 +34,4 @@ class VWMA(Indicator):
         self.initialize(input_values, input_indicator)
 
     def _calculate_new_value(self) -> Any:
-        if not has_valid_values(self.input_values, self.period):
-            return None
-        else:
-            s = 0.0
-            v = 0.0
-            for value in self.input_values[-self.period:]:
-                s += value.close * value.volume
-                v += value.volume
-
-            return s / v
+        pass

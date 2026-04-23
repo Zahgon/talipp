@@ -30,17 +30,4 @@ class OBV(Indicator):
         self.initialize(input_values, input_indicator)
 
     def _calculate_new_value(self) -> Any:
-        if not has_valid_values(self.input_values, 1):
-            return None
-        elif has_valid_values(self.input_values, 1, exact=True):
-            return self.input_values[0].volume
-        else:
-            value = self.input_values[-1]
-            prev_value = self.input_values[-2]
-
-            if value.close == prev_value.close:
-                return self.output_values[-1]
-            elif value.close > prev_value.close:
-                return self.output_values[-1] + value.volume
-            else:
-                return self.output_values[-1] - value.volume
+        pass
